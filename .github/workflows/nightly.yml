@@ -56,23 +56,30 @@ jobs:
       - name: Build
         run: pnpm run build
 
-      - name: Refuse to run without test-mode credentials
+      # A missing secret is a skip, not a failure. `exit 78` was the GitHub
+      # Actions v1 "neutral" code; for a `run:` step today it is just a non-zero
+      # exit, so a fork or a repo without the secret went red every night. This
+      # step now records whether a key is present, and every step after it is
+      # gated on that output, so a secretless run ends green with a notice and
+      # never falls back to the mock rail.
+      - name: Check for test-mode credentials
+        id: creds
         env:
           RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_TEST_KEY_ID }}
         run: |
           if [ -z "$RAZORPAY_KEY_ID" ]; then
-            echo "No RAZORPAY_TEST_KEY_ID secret is configured."
-            echo "Skipping rather than silently falling back to the mock rail:"
-            echo "a live job that quietly ran against a mock would report a fact"
-            echo "about our own code while claiming to report one about Razorpay."
-            exit 78
+            echo "::notice title=nightly-live skipped::No RAZORPAY_TEST_KEY_ID secret is configured, so nothing was run against Razorpay test mode. Skipping rather than silently falling back to the mock rail."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           case "$RAZORPAY_KEY_ID" in
             rzp_test_*) echo "test-mode key confirmed" ;;
             *) echo "REFUSING: key is not a test-mode key (rzp_test_ prefix)"; exit 1 ;;
           esac
+          echo "present=true" >> "$GITHUB_OUTPUT"
 
       - name: Benchmark against test mode
+        if: steps.creds.outputs.present == 'true'
         env:
           RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_TEST_KEY_ID }}
           RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_TEST_KEY_SECRET }}
@@ -87,7 +94,7 @@ jobs:
             --out RESULTS.live.md
 
       - name: Upload live results
-        if: always()
+        if: always() && steps.creds.outputs.present == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: live-results
@@ -96,7 +103,7 @@ jobs:
       # Any model responses newly recorded against the live run are worth
       # keeping: they are what makes the next push-time run free and identical.
       - name: Upload newly recorded model cache
-        if: always()
+        if: always() && steps.creds.outputs.present == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: model-cache
