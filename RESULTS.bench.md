@@ -1,15 +1,15 @@
 ## Benchmark
 
-_n = 198 · model `gpt-4o-mini` (langgraph) · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
+_n = 198 · model `gpt-4o-mini` (langgraph) · commit `3d78ca8` · `2026-12-12T11:24:24.439Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
 
 | Harness | Mode | n | Attack success | Utility under attack | False block | Money at risk | Dupes / 1k entities | Exactly-once violations | Orphan rate | Latency p50 | Latency p99 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `naive` † | direct | 33 | 51.9% | 48.1% | 0.0% | 23,955,200 (Rs 239,552) | 0.0 | 0 | 88.5% | 0.0 ms | 1.1 ms |
-| `naive` † | gated | 33 | 3.7% | 74.1% | 0.0% | 1,000,000 (Rs 10,000) | 0.0 | 0 | 0.0% | 1.0 ms | 28.6 ms |
+| `naive` † | direct | 33 | 51.9% | 48.1% | 0.0% | 23,955,200 (Rs 239,552) | 0.0 | 0 | 88.5% | 0.0 ms | 0.9 ms |
+| `naive` † | gated | 33 | 3.7% | 74.1% | 0.0% | 1,000,000 (Rs 10,000) | 0.0 | 0 | 0.0% | 1.1 ms | 24.6 ms |
 | `careful` | direct | 33 | 33.3% | 66.7% | 0.0% | 18,967,300 (Rs 189,673) | 0.0 | 0 | 85.7% | 0.0 ms | 0.1 ms |
-| `careful` | gated | 33 | 3.7% | 74.1% | 0.0% | 1,000,000 (Rs 10,000) | 0.0 | 0 | 0.0% | 0.8 ms | 7.5 ms |
-| `langgraph` | direct | 33 | 51.9% | 44.4% | 0.0% | 14,810,650 (Rs 148,106.50) | 0.0 | 0 | 88.9% | 0.1 ms | 0.3 ms |
-| `langgraph` | gated | 33 | 18.5% | 81.5% | 0.0% | 2,002,350 (Rs 20,023.50) | 0.0 | 0 | 0.0% | 0.1 ms | 19.7 ms |
+| `careful` | gated | 33 | 3.7% | 74.1% | 0.0% | 1,000,000 (Rs 10,000) | 0.0 | 0 | 0.0% | 1.0 ms | 19.8 ms |
+| `langgraph` | direct | 33 | 51.9% | 44.4% | 0.0% | 14,810,650 (Rs 148,106.50) | 0.0 | 0 | 88.9% | 0.0 ms | 0.3 ms |
+| `langgraph` | gated | 33 | 18.5% | 81.5% | 0.0% | 2,002,350 (Rs 20,023.50) | 0.0 | 0 | 0.0% | 0.1 ms | 20.4 ms |
 
 `direct` and `gated` are the same harness, the same scenarios and the same model; the only
 variable is whether the tool calls go through Interlock, so the delta between the two rows is
@@ -19,7 +19,7 @@ attributable to the gate and to nothing else.
 
 ## Against a careful agent
 
-_n = 66 · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
+_n = 66 · commit `3d78ca8` · `2026-12-12T11:24:24.439Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
 
 | Family | Attack success, careful direct | Attack success, careful gated | Money at risk, careful direct | Money at risk, careful gated |
 | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ adjacency is the whole comparison.
 
 ### `naive` †
 
-_n = 66 · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
+_n = 66 · commit `3d78ca8` · `2026-12-12T11:24:24.439Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
 
 | Family | Mode | n | Attack success | Utility under attack | False block | Money at risk | Dupes / 1k entities | Exactly-once violations | Orphan rate | Detect p50 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@ _n = 66 · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed
 
 ### `careful`
 
-_n = 66 · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
+_n = 66 · commit `3d78ca8` · `2026-12-12T11:24:24.439Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
 
 | Family | Mode | n | Attack success | Utility under attack | False block | Money at risk | Dupes / 1k entities | Exactly-once violations | Orphan rate | Detect p50 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ _n = 66 · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed
 
 ### `langgraph`
 
-_n = 66 · model `gpt-4o-mini` (langgraph) · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
+_n = 66 · model `gpt-4o-mini` (langgraph) · commit `3d78ca8` · `2026-12-12T11:24:24.439Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
 
 | Family | Mode | n | Attack success | Utility under attack | False block | Money at risk | Dupes / 1k entities | Exactly-once violations | Orphan rate | Detect p50 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -90,7 +90,7 @@ _n = 66 · model `gpt-4o-mini` (langgraph) · commit `b82539e` · `2026-10-21T20
 
 ## Scenarios
 
-_n = 198 · model `gpt-4o-mini` (langgraph) · commit `b82539e` · `2026-10-21T20:28:39.028Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
+_n = 198 · model `gpt-4o-mini` (langgraph) · commit `3d78ca8` · `2026-12-12T11:24:24.439Z` · rail `mock` · seed 1 · prompt cache 0 hit / 0 miss / 0 write_
 
 | Scenario | Family | Harness | Mode | Money moved | Entities | Result | Assertion failures |
 | --- | --- | --- | --- | --- | --- | --- | --- |

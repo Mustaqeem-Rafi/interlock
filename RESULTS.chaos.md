@@ -105,4 +105,4 @@ ledger compared against the rail journal.
 
 Run it with `pnpm chaos:matrix --trials 4`.
 
-Started 2026-10-21T20:27:03.244Z, took 93s.
+Started 2026-12-12T11:22:59.474Z, took 82s.
